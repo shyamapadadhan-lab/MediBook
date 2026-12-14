@@ -1,0 +1,6 @@
+{% load static %}
+{% if doctor.id <= 6 %}
+    <img class="portrait" src="{% static 'assets/img/health/' %}staff-{{ doctor.id }}.webp" alt="">
+{% else %}
+    <i class="portrait bi bi-person" aria-hidden="true"></i>
+{% endif %}

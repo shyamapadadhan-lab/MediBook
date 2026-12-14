@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="directory-heading">
+    <h1>Find a doctor</h1>
+    <p>Each visit lasts 30 minutes. All times are in IST.</p>
+</div>
+{% if doctors %}
+    <div class="directory-row column-labels" aria-hidden="true">
+        <span>Doctor and specialty</span>
+        <span>Available days</span>
+        <span>Visit fee</span>
+    </div>
+    {% for doctor in doctors %}
+        <article class="directory-row">
+            <div class="doctor">
+                {% include 'doctor_photo.html' %}
+                <div>
+                    <h2>{{ doctor.name }}</h2>
+                    <span>{{ doctor.specialization }}</span>
+                </div>
+            </div>
+            <div class="week">
+                <span class="visually-hidden">Available on {{ doctor.available_days }}</span>
+                {% for day in weekdays %}
+                    <span aria-hidden="true" {% if day in doctor.available_days %}class="available"{% endif %}>{{ day|slice:":3" }}</span>
+                {% endfor %}
+            </div>
+            <strong class="fee"><span class="visually-hidden">Visit fee </span>₹{{ doctor.consultation_fee|floatformat:"-2" }}</strong>
+            <a class="action" href="{% url 'book' doctor.id %}">
+                Book visit<span class="visually-hidden"> with {{ doctor.name }}</span>
+                <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
+        </article>
+    {% endfor %}
+{% else %}
+    <p>No doctors are listed yet.</p>
+{% endif %}
+{% endblock %}

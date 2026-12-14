@@ -1,0 +1,125 @@
+:root {
+    --paper: #faf9f5;
+    --ink: #252e2a;
+    --pine: #15594b;
+    --line: #d2d7cf;
+    --muted: #59655e;
+}
+body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Segoe UI", system-ui, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+.container { width: 92%; max-width: 1110px; }
+main { flex: 1; padding-block: clamp(2rem, 5vw, 4rem) 5rem; }
+h1, h2, .wordmark { font-family: Georgia, serif; letter-spacing: -.035em; }
+h1 { font-size: clamp(2.6rem, 5vw, 4.2rem); margin: 0; }
+h2 { font-size: 1.5rem; margin-bottom: .25rem; }
+a, .cancel-form button { color: var(--pine); text-underline-offset: .25em; }
+a:hover, .cancel-form button:hover { color: var(--ink); }
+header { border-bottom: 1px solid var(--line); }
+nav, footer, .directory-heading, .visit-time {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+nav { align-items: center; padding-block: 1.2rem; gap: 1.8rem; }
+nav a { text-decoration: none; font-weight: 600; }
+nav a:hover, [aria-current] { text-decoration: underline; }
+.wordmark { margin-right: auto; font-size: 1.65rem; }
+footer { border-top: 1px solid var(--line); padding-block: 1.5rem; font-size: .875rem; }
+footer, .hint, .doctor, .directory-heading p, .column-labels { color: var(--muted); }
+.action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: .75rem 1.15rem;
+    border: 0;
+    border-radius: 4px;
+    background: var(--pine);
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color .15s;
+}
+.action:hover { background: var(--ink); color: white; }
+
+.directory-heading { margin-bottom: 2rem; }
+.directory-heading p { margin: 0; }
+.directory-row {
+    display: grid;
+    grid-template-columns: 1fr 38% 10% 9.5rem;
+    align-items: center;
+    gap: 1rem;
+    padding-block: 1.25rem;
+    border-bottom: 1px solid var(--line);
+}
+.column-labels { font-size: .9rem; padding-block: .6rem; border-color: var(--ink); }
+.doctor { display: flex; gap: 1rem; align-items: center; overflow-wrap: anywhere; }
+.doctor h2 { color: var(--ink); }
+.portrait {
+    width: 76px;
+    height: 84px;
+    object-fit: cover;
+    object-position: center 23%;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    font-size: 2rem;
+    background: #e3eee7;
+}
+.week { display: flex; gap: .25rem; font-size: .875rem; }
+.week span { flex: 1; text-align: center; padding-block: .4rem; color: var(--muted); text-decoration: line-through; }
+.week .available { background: #e3eee7; color: var(--pine); font-weight: 650; text-decoration: none; }
+.fee { font-variant-numeric: tabular-nums; }
+
+.back { display: inline-block; margin-bottom: 1rem; }
+.split {
+    display: grid;
+    grid-template-columns: 34% 1fr;
+    gap: 8%;
+    border-top: 1px solid var(--ink);
+    margin-top: 2rem;
+    padding-top: 2rem;
+}
+dl { margin-top: 1.5rem; }
+dd { margin-bottom: 1rem; }
+label { font-weight: 600; margin-bottom: .45rem; }
+input, select, textarea {
+    width: 100%;
+    min-width: 0;
+    padding: .7rem;
+    background: white;
+    border: 1px solid #929e96;
+    border-radius: 4px;
+}
+:focus-visible { outline: 2px solid var(--pine); outline-offset: 3px; }
+.lookup { display: flex; gap: .5rem; }
+.hint { font-size: .925rem; margin: 1rem 0 1.5rem; }
+.visit { border-bottom: 1px solid var(--line); margin-bottom: 1.5rem; padding-bottom: 1.5rem; }
+.visit-time { color: var(--pine); margin-bottom: .8rem; }
+.cancel-form button { background: none; border: 0; padding: 0; text-decoration: underline; }
+.notice { padding: 1rem; background: #e3eee7; }
+.errorlist, .error { font-weight: 600; margin-top: .5rem; border-left: 4px solid var(--ink); padding-left: 1.5rem; }
+
+@media (max-width: 990px) {
+    .directory-row { grid-template-columns: 1fr auto; }
+    .column-labels { display: none; }
+    .week { grid-row: 2; }
+    .fee { text-align: right; }
+    .split { grid-template-columns: 1fr; gap: 2rem; }
+}
+@media (max-width: 620px) {
+    .wordmark, .doctor, .week { grid-column: 1 / -1; width: 100%; }
+    nav { gap: .75rem 1.5rem; }
+    .directory-row { border-top: 1px solid var(--line); border-bottom: none; }
+    .week span { font-size: .8rem; }
+    .fee { text-align: left; }
+    .fee::after { content: " per visit"; font-weight: 400; }
+}

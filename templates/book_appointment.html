@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Book a visit{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'home' %}"><i class="bi bi-arrow-left"></i> All doctors</a>
+<h1>Book a visit</h1>
+<div class="split">
+    <aside>
+        <div class="doctor">
+            {% include 'doctor_photo.html' %}
+            <div>
+                <h2>{{ doctor.name }}</h2>
+                {{ doctor.specialization }}
+            </div>
+        </div>
+        <dl>
+            <dt>Available days</dt>
+            <dd>{{ doctor.available_days }}</dd>
+            <dt>Visit fee</dt>
+            <dd>₹{{ doctor.consultation_fee|floatformat:"-2" }} for 30 minutes</dd>
+        </dl>
+    </aside>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <div class="row g-4">
+            {% for field in form %}
+                <div class="{% if field.name == 'symptoms' %}col-12{% else %}col-sm-6{% endif %}">
+                    {{ field.label_tag }}
+                    {{ field }}
+                    {{ field.errors }}
+                </div>
+            {% endfor %}
+        </div>
+        <p class="hint">Use fictional details and a 10-digit phone number. You’ll need the number to check your booking.</p>
+        <button class="action">Book appointment</button>
+    </form>
+</div>
+{% endblock %}

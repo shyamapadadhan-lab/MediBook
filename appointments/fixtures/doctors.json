@@ -1,0 +1,62 @@
+[
+  {
+    "model": "appointments.doctor",
+    "pk": 1,
+    "fields": {
+      "name": "Dr. Aarav Mehta",
+      "specialization": "Cardiologist",
+      "available_days": "Monday, Wednesday, Friday",
+      "consultation_fee": "500"
+    }
+  },
+  {
+    "model": "appointments.doctor",
+    "pk": 2,
+    "fields": {
+      "name": "Dr. Nisha Rao",
+      "specialization": "Dermatologist",
+      "available_days": "Tuesday, Thursday, Saturday",
+      "consultation_fee": "400"
+    }
+  },
+  {
+    "model": "appointments.doctor",
+    "pk": 3,
+    "fields": {
+      "name": "Dr. Kabir Shah",
+      "specialization": "General Physician",
+      "available_days": "Monday, Tuesday, Wednesday, Thursday, Friday, Saturday",
+      "consultation_fee": "300"
+    }
+  },
+  {
+    "model": "appointments.doctor",
+    "pk": 4,
+    "fields": {
+      "name": "Dr. Isha Kapoor",
+      "specialization": "Paediatrician",
+      "available_days": "Monday, Thursday, Saturday",
+      "consultation_fee": "450"
+    }
+  },
+  {
+    "model": "appointments.doctor",
+    "pk": 5,
+    "fields": {
+      "name": "Dr. Rohan Das",
+      "specialization": "Neurologist",
+      "available_days": "Tuesday, Wednesday, Friday",
+      "consultation_fee": "600"
+    }
+  },
+  {
+    "model": "appointments.doctor",
+    "pk": 6,
+    "fields": {
+      "name": "Dr. Meera Joshi",
+      "specialization": "Ophthalmologist",
+      "available_days": "Monday, Wednesday, Sunday",
+      "consultation_fee": "350"
+    }
+  }
+]

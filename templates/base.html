@@ -1,0 +1,35 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Find a doctor{% endblock %} | MediBook</title>
+    <link rel="stylesheet" href="{% static 'assets/vendor/bootstrap/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/vendor/bootstrap-icons/bootstrap-icons.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+    <script defer src="{% static 'assets/js/script.js' %}"></script>
+</head>
+<body>
+<header>
+    <nav class="container">
+        <a class="wordmark" href="{% url 'home' %}">
+            <i class="bi bi-heart-pulse" aria-hidden="true"></i> MediBook
+        </a>
+        <a href="{% url 'home' %}" {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %}>Doctors</a>
+        <a href="{% url 'my_appointments' %}" {% if request.resolver_match.url_name == 'my_appointments' %}aria-current="page"{% endif %}>My appointments</a>
+    </nav>
+</header>
+<main class="container">
+    {% for message in messages %}
+        <p class="notice {{ message.tags }}" role="alert">{{ message }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+</main>
+<footer class="container">
+    <span>College demo · <a href="{% url 'admin:index' %}">Admin login</a></span>
+    <span>Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>.
+        Distributed by <a href="https://themewagon.com">ThemeWagon</a></span>
+</footer>
+</body>
+</html>

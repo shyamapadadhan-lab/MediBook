@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}My appointments{% endblock %}
+{% block content %}
+<h1>My appointments</h1>
+<div class="split">
+    <form method="post">
+        {% csrf_token %}
+        <label for="phone">Phone number used for booking</label>
+        <div class="lookup">
+            <input id="phone" type="tel" name="phone" pattern="[0-9]{10}" maxlength="10"
+                   required placeholder="10 digits" value="{{ phone|default:'' }}">
+            <button class="action">Search</button>
+        </div>
+        <p class="hint">Anyone with this number can view or cancel visits. Use fictional details for the demo.</p>
+    </form>
+    <div>
+        {% if phone %}
+            {% for visit in visits %}
+                <article class="visit">
+                    <div class="visit-time">
+                        <strong>{{ visit.appointment_date|date:"D, j M Y" }} · {{ visit.time_slot|time:"g:i A" }} IST</strong>
+                        <span>{{ visit.status }}</span>
+                    </div>
+                    <h2>{{ visit.doctor }}</h2>
+                    <p>Patient · {{ visit.patient_name }}</p>
+                    {% if visit.can_cancel %}
+                        <form method="post" action="{% url 'cancel' visit.id %}" class="cancel-form">
+                            {% csrf_token %}
+                            <button>Cancel appointment</button>
+                        </form>
+                    {% endif %}
+                </article>
+            {% empty %}
+                <p>No appointments found for this number. Check the digits and try again.</p>
+            {% endfor %}
+        {% else %}
+            <h2>Check a booking</h2>
+            <p>Search to see whether your visit is confirmed or to cancel an upcoming appointment.</p>
+        {% endif %}
+        <a href="{% url 'home' %}">Find a doctor</a>
+    </div>
+</div>
+{% endblock %}
